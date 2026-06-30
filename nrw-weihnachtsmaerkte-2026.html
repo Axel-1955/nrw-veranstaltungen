@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachtsmärkte NRW 2026 – Veranstalter & Kontakte</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --tannen:  #1E3D20;
+    --tannell: #2E5230;
+    --gold:    #C8960C;
+    --goldl:   #F0C040;
+    --rot:     #8B1A1A;
+    --creme:   #FAF7F0;
+    --sand:    #EDE7D8;
+    --dunkel:  #141414;
+    --grau:    #5C5C5C;
+    --weiss:   #FFFFFF;
+    --border:  #DDD5C2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--creme); color: var(--dunkel); line-height: 1.6; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--tannen);
+    color: var(--weiss);
+    padding: 2.75rem 2rem 2.25rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄';
+    position: absolute;
+    top: 0.6rem; left: 0; right: 0;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: rgba(200,150,12,0.45);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  header::after {
+    content: '❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄';
+    position: absolute;
+    bottom: 0.6rem; left: 0; right: 0;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: rgba(200,150,12,0.45);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .header-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--goldl); margin-bottom: 0.6rem; font-weight: 600;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  header h1 em { font-style: italic; color: var(--goldl); }
+  header p { color: rgba(255,255,255,0.65); margin-top: 0.7rem; font-size: 0.9rem; }
+
+  /* ── STATS BAR ── */
+  .stats {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+    background: var(--dunkel); color: var(--weiss);
+    border-bottom: 3px solid var(--gold);
+  }
+  .stat {
+    flex: 1; min-width: 100px; text-align: center;
+    padding: 1rem 0.75rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+  .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--goldl); }
+  .stat span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); }
+
+  /* ── FILTER / SEARCH ── */
+  .toolbar {
+    background: var(--sand); border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem;
+    align-items: center; justify-content: space-between;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filter-btn {
+    padding: 0.35rem 0.85rem; border-radius: 999px; border: 2px solid transparent;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.f-all   { background: var(--dunkel); color: var(--weiss); }
+  .filter-btn.f-gross { background: #1a3a6b; color: #fff; }
+  .filter-btn.f-schloss { background: #5a2e0a; color: #fff; }
+  .filter-btn.f-besonder { background: #4a1464; color: #fff; }
+  .filter-btn.active { box-shadow: 0 0 0 3px var(--gold); }
+  .filter-btn:hover { opacity: 0.85; }
+  .toolbar input {
+    padding: 0.4rem 1rem; border: 2px solid var(--border); border-radius: 8px;
+    font-size: 0.88rem; font-family: inherit; background: var(--weiss);
+    min-width: 220px; outline: none; transition: border-color 0.2s;
+  }
+  .toolbar input:focus { border-color: var(--gold); }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.1rem;
+    max-width: 1280px; margin: 1.5rem auto 3rem; padding: 0 1.25rem;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--weiss); border-radius: 12px;
+    border: 1px solid var(--border); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .card.hidden { display: none; }
+
+  .card-stripe {
+    height: 4px;
+    background: linear-gradient(90deg, var(--tannen), var(--gold), var(--tannen));
+  }
+  .card-header { padding: 1rem 1.1rem 0.5rem; display: flex; align-items: flex-start; gap: 0.75rem; }
+  .card-icon {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; background: #EEF5EE;
+  }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; line-height: 1.25; }
+  .card-ort { font-size: 0.78rem; color: var(--grau); margin-top: 0.1rem; }
+
+  .tag {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.18rem 0.55rem;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .tag.gross   { background: #dde8f8; color: #1a3a6b; }
+  .tag.schloss { background: #f5e8d8; color: #5a2e0a; }
+  .tag.besonder{ background: #ede8f5; color: #4a1464; }
+  .tag.klassik { background: #e8f5ee; color: var(--tannell); }
+
+  .card-body { padding: 0 1.1rem 0.8rem; flex: 1; }
+  .row { display: flex; align-items: flex-start; gap: 0.45rem; margin-bottom: 0.38rem; font-size: 0.83rem; }
+  .row .lbl { color: var(--grau); font-weight: 500; flex-shrink: 0; min-width: 86px; }
+  .row a { color: var(--rot); text-decoration: none; }
+  .row a:hover { text-decoration: underline; }
+
+  .card-footer {
+    border-top: 1px solid var(--sand); padding: 0.6rem 1.1rem;
+    font-size: 0.78rem; color: var(--grau);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .highlight-badge {
+    display: inline-block; background: #FFF3CD; color: #7a5000;
+    font-size: 0.65rem; font-weight: 700; padding: 0.12rem 0.5rem;
+    border-radius: 4px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  .no-results {
+    display: none; text-align: center; padding: 3rem 1rem;
+    color: var(--grau); grid-column: 1/-1; font-size: 1.05rem;
+  }
+
+  /* ── HINT BOX ── */
+  .hint {
+    max-width: 1280px; margin: 1.5rem auto 0; padding: 0 1.25rem;
+  }
+  .hint-inner {
+    background: #FFF8E1; border: 1px solid #F0C040; border-radius: 8px;
+    padding: 0.8rem 1.1rem; font-size: 0.82rem; color: #5C4000;
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dunkel); color: rgba(255,255,255,0.45);
+    text-align: center; padding: 1.75rem 2rem;
+    font-size: 0.78rem; border-top: 3px solid var(--gold);
+  }
+  footer a { color: var(--goldl); text-decoration: none; }
+  footer strong { color: rgba(255,255,255,0.7); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">🎄 Nordrhein-Westfalen · Adventszeit</div>
+  <h1>Weihnachtsmärkte <em>NRW</em> 2026</h1>
+  <p>Veranstalter · Ansprechpartner · Kontaktdaten · Telefon</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong>25+</strong><span>Märkte</span></div>
+  <div class="stat"><strong>20+</strong><span>Städte</span></div>
+  <div class="stat"><strong>Mio.</strong><span>Besucher</span></div>
+  <div class="stat"><strong>Nov–Jan</strong><span>Saison</span></div>
+</div>
+
+<div class="toolbar">
+  <div class="filter-group">
+    <button class="filter-btn f-all active" onclick="filter('all',this)">🎄 Alle</button>
+    <button class="filter-btn f-gross" onclick="filter('gross',this)">🏙️ Großstädte</button>
+    <button class="filter-btn f-schloss" onclick="filter('schloss',this)">🏰 Schloss & Burg</button>
+    <button class="filter-btn f-besonder" onclick="filter('besonder',this)">⭐ Besonders</button>
+  </div>
+  <input type="text" id="search" placeholder="🔍 Stadt, Name oder Veranstalter …" oninput="applyFilter()">
+</div>
+
+<div class="hint">
+  <div class="hint-inner">
+    ⚠️ <span>Exakte Termine für 2026 werden von Veranstaltern oft erst ab Herbst bestätigt. Angaben basieren auf offiziellen Quellen (Stand: Juni 2026). Vor dem Besuch bitte immer beim Veranstalter oder auf der Markt-Website bestätigen.</span>
+  </div>
+</div>
+
+<div class="grid" id="grid">
+
+<!-- ═══════════════ GROSSSTÄDTE ═══════════════ -->
+
+  <div class="card" data-cat="gross" data-text="köln dom markt der herzen roncalliplatz 5 millionen">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">⛪</div>
+      <div><div class="card-title">Weihnachtsmarkt am Kölner Dom „Markt der Herzen"</div>
+      <div class="card-ort">📍 50667 Köln, Roncalliplatz</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 16. Nov. – 23. Dez. 2026 (Totensonntag 22.11. geschlossen)</div>
+      <div class="row"><span class="lbl">⏰ Zeiten:</span> So–Mi 11–21 Uhr · Do–Fr 11–22 Uhr · Sa 10–22 Uhr</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Kölner Weihnachtsmarkt GmbH</div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.koelnerweihnachtsmarkt.com" target="_blank">koelnerweihnachtsmarkt.com</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@koelnerweihnachtsmarkt.com">info@koelnerweihnachtsmarkt.com</a></div>
+    </div>
+    <div class="card-footer"><span class="highlight-badge">ISO-zertifiziert</span> ~5 Mio. Besucher · 100+ kostenlose Bühnenveranstaltungen · Auftrag bis 2030 verlängert</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="köln hafen weihnachtsmarkt schokoladenmuseum rheinauhafen 13 november">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">⚓</div>
+      <div><div class="card-title">Hafen-Weihnachtsmarkt am Schokoladenmuseum Köln</div>
+      <div class="card-ort">📍 50678 Köln, Rheinauhafen</div></div>
+      <span class="tag klassik">Klassiker</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 13. Nov. 2026 – 3. Jan. 2027</div>
+      <div class="row"><span class="lbl">⏰ Zeiten:</span> Tägl. 11–21 Uhr · Fr/Sa bis 22 Uhr · Eintritt frei</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Schokoladenmuseum Köln GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+492219318880">+49 221 9318880</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="http://www.hafen-weihnachtsmarkt.de" target="_blank">hafen-weihnachtsmarkt.de</a></div>
+    </div>
+    <div class="card-footer">🚢 Seit 25+ Jahren · Riesenrad · direkt am Rhein · bis 3. Januar</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="köln heinzels wintermärchen heumarkt alter markt altstadt 100 stände">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🧝</div>
+      <div><div class="card-title">Heinzels Wintermärchen – Altstadt Köln</div>
+      <div class="card-ort">📍 50667 Köln, Heumarkt & Alter Markt</div></div>
+      <span class="tag klassik">Klassiker</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 17. Nov. – 23. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> KölnTourismus GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4922122130">+49 221 2213-0</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@koelntourismus.de">info@koelntourismus.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.koeln.de/weihnachten" target="_blank">koeln.de/weihnachten</a></div>
+    </div>
+    <div class="card-footer">🏒 Eislaufbahn auf dem Heumarkt · 100+ Stände · größter Markt Kölns (Fläche)</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="düsseldorf weihnachtsmarkt altstadt königsallee winter village 20 november">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎠</div>
+      <div><div class="card-title">Düsseldorfer Weihnachtsmärkte (7 Standorte)</div>
+      <div class="card-ort">📍 40213 Düsseldorf, Altstadt & Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 20. Nov. – 30. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Düsseldorf Marketing & Tourismus GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4921117202840">+49 211 17202-840</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@duesseldorf-tourismus.de">info@duesseldorf-tourismus.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://weihnachten-in-duesseldorf.de" target="_blank">weihnachten-in-duesseldorf.de</a></div>
+    </div>
+    <div class="card-footer">✨ 7 Themenmärkte · neu: „The Winter Village" auf der Königsallee · Millionen Besucher</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="dortmund weihnachtsstadt 45 meter baum 250 stände schaustellerverein rote erde">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🌲</div>
+      <div><div class="card-title">Dortmunder Weihnachtsstadt</div>
+      <div class="card-ort">📍 44135 Dortmund, 10 Plätze in der Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. Nov. – 30. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Schaustellerverein Rote Erde e.V.</div>
+      <div class="row"><span class="lbl">👤 Ansprechp.:</span> Verena Winkelhaus (Vors.)</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4923152413 1">+49 231 524131</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@rote-erde.de">info@rote-erde.de</a></div>
+      <div class="row"><span class="lbl">📮 Adresse:</span> Hansastraße 72, 44137 Dortmund</div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.weihnachtsstadt-do.de" target="_blank">weihnachtsstadt-do.de</a></div>
+    </div>
+    <div class="card-footer">🌲 Weltgrößter Weihnachtsbaum (45 m) · 250+ Stände · Eintritt frei</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="essen internationaler weihnachtsmarkt november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🌍</div>
+      <div><div class="card-title">Internationaler Weihnachtsmarkt Essen</div>
+      <div class="card-ort">📍 45127 Essen, Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. Mitte Nov. – 23. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> EWG / Stadt Essen</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4920188880">+49 201 8888-0</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@ewg.de">info@ewg.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.essen.de/weihnachtsmarkt" target="_blank">essen.de/weihnachtsmarkt</a></div>
+    </div>
+    <div class="card-footer">🌍 Internationales Angebot · mehrere Standorte in der Innenstadt</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="bonn weihnachtsmarkt münsterplatz riesenrad november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎡</div>
+      <div><div class="card-title">Weihnachtsmarkt Bonn</div>
+      <div class="card-ort">📍 53111 Bonn, Münsterplatz & Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 18. Nov. – 23. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Bonn Region GmbH / Stadtmarketing</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4922877000">+49 228 77000</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@bonn-region.de">info@bonn-region.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.bonn.de/weihnachtsmarkt" target="_blank">bonn.de/weihnachtsmarkt</a></div>
+    </div>
+    <div class="card-footer">🎡 Riesenrad · festliche Beethovenstadt-Atmosphäre</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="bochum weihnachtsmarkt fliegender weihnachtsmann eisstockbahn november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎅</div>
+      <div><div class="card-title">Bochumer Weihnacht</div>
+      <div class="card-ort">📍 44787 Bochum, Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 17. Nov. – 23. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Bochum Marketing GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4923499630370">+49 234 9630-370</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@bochum-marketing.de">info@bochum-marketing.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://bochumer-weihnacht.de" target="_blank">bochumer-weihnacht.de</a></div>
+    </div>
+    <div class="card-footer">🦅 Fliegender Weihnachtsmann · Eisstockbahn · ~200 Stände</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="duisburg weihnachtsmarkt riesenrad november dezember duisburg kontor">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎡</div>
+      <div><div class="card-title">Weihnachtsmarkt Duisburg</div>
+      <div class="card-ort">📍 47051 Duisburg, Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 13. Nov. – 30. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Duisburg Kontor GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4920333004520">+49 203 3004-520</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@duisburg-kontor.de">info@duisburg-kontor.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.duisburg.de" target="_blank">duisburg.de</a></div>
+    </div>
+    <div class="card-footer">🎡 38 m hohes Riesenrad · langer Markt bis Ende Dezember</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="münster weihnachtsmarkt prinzipalmarkt advent lichtermarkt lamberti">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🕍</div>
+      <div><div class="card-title">Weihnachtsmarkt Münster (6 Standorte)</div>
+      <div class="card-ort">📍 48143 Münster, Prinzipalmarkt & Altstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. Nov. – 23. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stadtmarketing Münster GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4925149200">+49 251 4920-0</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:kontakt@stadtmarketing-muenster.de">kontakt@stadtmarketing-muenster.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.muenster.de" target="_blank">muenster.de</a></div>
+    </div>
+    <div class="card-footer">🏛️ 6 Weihnachtsmärkte · Lichtermarkt St. Lamberti · idyllische Altstadt</div>
+  </div>
+
+  <div class="card" data-cat="gross" data-text="bielefeld weihnachtsmarkt november dezember bielefeld marketing">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎄</div>
+      <div><div class="card-title">Bielefelder Weihnachtsmarkt</div>
+      <div class="card-ort">📍 33602 Bielefeld, Innenstadt</div></div>
+      <span class="tag gross">Großstadt</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 21. Nov. – 30. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Bielefeld Marketing GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4952151660">+49 521 5166-0</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@bielefeld.de">info@bielefeld.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.bielefeld.de" target="_blank">bielefeld.de</a></div>
+    </div>
+    <div class="card-footer">🎅 Bis Ende Dezember geöffnet · beliebter Familienmarkt</div>
+  </div>
+
+<!-- ═══════════════ SCHLOSS & BURG ═══════════════ -->
+
+  <div class="card" data-cat="schloss" data-text="solingen schloss grünewald weihnachtsmarkt advent wochenende 2026 21. jubiläum">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏰</div>
+      <div><div class="card-title">Weihnachtsmarkt Schloss Grünewald</div>
+      <div class="card-ort">📍 42657 Solingen, Schlosslandschaft</div></div>
+      <span class="tag schloss">Schloss</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Alle 4 Adventwochenenden 2026 (21. Jubiläum)</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stadt Solingen / Schloss Grünewald</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4921295650">+49 2129 565-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.solingen.de" target="_blank">solingen.de</a></div>
+    </div>
+    <div class="card-footer">🕯️ 1.500 m Lichter & Fackeln · Wunschzettelfee · Hexen · Lebkuchenhäuser</div>
+  </div>
+
+  <div class="card" data-cat="schloss" data-text="goch kloster graefenthal schloss weihnachtsmarkt dezember advent">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">⛩️</div>
+      <div><div class="card-title">Weihnachtsmarkt Kloster Graefenthal</div>
+      <div class="card-ort">📍 47574 Goch-Asperden, Maasstraße 48–50</div></div>
+      <span class="tag schloss">Kloster</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 1.–7. Dez. 2026 (Advent)</div>
+      <div class="row"><span class="lbl">⏰ Zeiten:</span> Fr/Sa 16–21 Uhr · So 11–19 Uhr · Eintritt ca. 5–6 €</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Kloster Graefenthal</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4928273800">+49 2827 3800</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.kloster-graefenthal.de" target="_blank">kloster-graefenthal.de</a></div>
+    </div>
+    <div class="card-footer">⛩️ Mittelalterliche Klosterkulisse · stimmungsvolles Adventserlebnis</div>
+  </div>
+
+  <div class="card" data-cat="schloss" data-text="herten schloss orangerie weihnachtsmarkt dezember advent">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏛️</div>
+      <div><div class="card-title">Weihnachtsmarkt Schloss Herten</div>
+      <div class="card-ort">📍 45699 Herten, Schloss Herten</div></div>
+      <span class="tag schloss">Schloss</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Dezember 2026 (Adventswochenende)</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stadt Herten</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4923661000">+49 2366 1000</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.herten.de" target="_blank">herten.de</a></div>
+    </div>
+    <div class="card-footer">🏛️ Weihnachtsmarkt an der Orangerie des Wasserschlosses</div>
+  </div>
+
+  <div class="card" data-cat="schloss" data-text="schloss raesfeld weihnachtsmarkt münsterland advent historisch">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏰</div>
+      <div><div class="card-title">Weihnachtsmarkt Schloss Raesfeld</div>
+      <div class="card-ort">📍 46348 Raesfeld, Münsterland</div></div>
+      <span class="tag schloss">Schloss</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Adventswochenenden 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stiftung Westfalen / Schloss Raesfeld</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+492865609830">+49 2865 6098-30</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.schloss-raesfeld.de" target="_blank">schloss-raesfeld.de</a></div>
+    </div>
+    <div class="card-footer">🏰 Geheimtipp Münsterland · historische Schlosskulisse · besonderer Charme</div>
+  </div>
+
+  <div class="card" data-cat="schloss" data-text="düsseldorf schloss benrath weihnachtsmarkt advent november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏛️</div>
+      <div><div class="card-title">Weihnachtsmarkt Schloss Benrath Düsseldorf</div>
+      <div class="card-ort">📍 40597 Düsseldorf-Benrath</div></div>
+      <span class="tag schloss">Schloss</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Wochenenden Nov. – Dez. 2026 · Eintritt frei</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Schloss Benrath / Stadt Düsseldorf</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+492117145490">+49 211 7145490</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.schloss-benrath.de" target="_blank">schloss-benrath.de</a></div>
+    </div>
+    <div class="card-footer">🏛️ Barockschloss · Führungen & Workshops · Eintritt frei</div>
+  </div>
+
+  <div class="card" data-cat="schloss" data-text="broicher schlossweihnacht mülheim mittelalter advent dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">⚔️</div>
+      <div><div class="card-title">Broicher Schlossweihnacht Mülheim</div>
+      <div class="card-ort">📍 45479 Mülheim an der Ruhr, Schloss Broich</div></div>
+      <span class="tag schloss">Schloss</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 3 Adventswochenenden 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stadt Mülheim / Schloss Broich</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4920819969-0">+49 208 19969-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.muelheim-ruhr.de" target="_blank">muelheim-ruhr.de</a></div>
+    </div>
+    <div class="card-footer">⚔️ Mittelalterliche Zeitreise · Spielleute & Gaukelei · historische Szenen</div>
+  </div>
+
+<!-- ═══════════════ BESONDERE MÄRKTE ═══════════════ -->
+
+  <div class="card" data-cat="besonder" data-text="aachen weihnachtsmarkt dom rathaus mac 53 mal 120 händler 1,5 millionen">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">👑</div>
+      <div><div class="card-title">Aachener Weihnachtsmarkt (53. Auflage)</div>
+      <div class="card-ort">📍 52062 Aachen, Dom, Katschhof & Marktplatz</div></div>
+      <span class="tag besonder">⭐ Ausgezeichnet</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 20. Nov. – 23. Dez. 2026</div>
+      <div class="row"><span class="lbl">⏰ Zeiten:</span> Tägl. 11–21 Uhr · Sa 21.12. bis 22 Uhr · 23.12. bis 20 Uhr</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> MAC – Märkte und Aktionskreis City e.V.</div>
+      <div class="row"><span class="lbl">📮 Adresse:</span> Theaterstraße 65, 52062 Aachen</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4924125141">+49 241 25141</a></div>
+      <div class="row"><span class="lbl">📠 Fax:</span> +49 241 29906</div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@mac-aachen.de">info@mac-aachen.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://aachenweihnachtsmarkt.de" target="_blank">aachenweihnachtsmarkt.de</a></div>
+    </div>
+    <div class="card-footer"><span class="highlight-badge">Excellent European Christmas Market 2026</span> 1,5 Mio. Besucher · 120 Händler · UNESCO-Kulisse</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="soest weihnachtsmarkt 23 november 22 dezember wirtschaft marketing soest altstadt">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🕍</div>
+      <div><div class="card-title">Soester Weihnachtsmarkt</div>
+      <div class="card-ort">📍 59494 Soest, Historische Altstadt (4 Plätze)</div></div>
+      <span class="tag besonder">⭐ Ausgezeichnet</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> 23. Nov. – 22. Dez. 2026</div>
+      <div class="row"><span class="lbl">⏰ Zeiten:</span> So–Do 11–20 Uhr · Fr/Sa 11–21 Uhr · Gastro bis 22 Uhr</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Wirtschaft und Marketing Soest GmbH</div>
+      <div class="row"><span class="lbl">👤 Ansprechp.:</span> Michael Schiewe (WMS Veranstaltungsbüro)</div>
+      <div class="row"><span class="lbl">📞 Tourismus:</span> <a href="tel:+49292110036110">+49 2921 103-6110</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.so-ist-soest.de" target="_blank">so-ist-soest.de</a></div>
+    </div>
+    <div class="card-footer"><span class="highlight-badge">Excellent European Christmas Market</span> ~100 Stände · Eisstockbahnen · Grünsandsteinkirchen-Kulisse</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="recklinghausen weihnachtsmarkt unter tage bergwerk trainingsbergwerk dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">⛏️</div>
+      <div><div class="card-title">Weihnachtsmarkt unter Tage – Trainingsbergwerk</div>
+      <div class="card-ort">📍 45661 Recklinghausen, Trainingsbergwerk</div></div>
+      <span class="tag besonder">⭐ Einzigartig</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Dez. 2026 (2 Tage, genaue Termine tba)</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Trainingsbergwerk Recklinghausen e.V.</div>
+      <div class="row"><span class="lbl">👤 Ansprechp.:</span> Marcel Grigull</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4923619109000">+49 2361 91090-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.trainingsbergwerk.de" target="_blank">trainingsbergwerk.de</a></div>
+    </div>
+    <div class="card-footer">⛏️ Weltweit einzigartig · 500 m Bergbauanlage als Marktkulisse · 50 Stände</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="dinslaken zechenwerkstatt lohberg weihnachtsmarkt dezember 2026 industriekultur">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏭</div>
+      <div><div class="card-title">Weihnachtsmarkt Zechenwerkstatt Lohberg</div>
+      <div class="card-ort">📍 46535 Dinslaken, Hünxer Str. 372</div></div>
+      <span class="tag besonder">⭐ Industriekultur</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 4.–6. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Zechenwerkstatt Lohberg e.V.</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4920644596100">+49 2064 45961-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.zechenwerkstatt-lohberg.de" target="_blank">zechenwerkstatt-lohberg.de</a></div>
+    </div>
+    <div class="card-footer">🏭 ~50 Aussteller · Industriekulisse Bergwerk Lohberg · Streichelzoo</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="cranger weihnachtszauber herne schaustellerverband fahrgeschäfte eisstock november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎠</div>
+      <div><div class="card-title">Cranger Weihnachtszauber Herne</div>
+      <div class="card-ort">📍 44625 Herne, Crange</div></div>
+      <span class="tag besonder">⭐ Fahrgeschäfte</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. Nov. – 30. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Schaustellerverband Herne / Stadt Herne</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4923231600">+49 2323 16-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.cranger-weihnachtszauber.de" target="_blank">cranger-weihnachtszauber.de</a></div>
+    </div>
+    <div class="card-footer">🎡 14 m Eisstockbahnen · Fahrgeschäfte für Klein & Groß · entspannte Atmosphäre</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="moers weihnachtsmarkt puppenspiele november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎭</div>
+      <div><div class="card-title">Moerser Weihnachtsmarkt</div>
+      <div class="card-ort">📍 47441 Moers, Innenstadt</div></div>
+      <span class="tag besonder">⭐ Puppenspiele</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 14. Nov. – 22. Dez. 2026</div>
+      <div class="row"><span class="lbl">⏰ Zeiten:</span> So–Do 12–20 Uhr · Fr/Sa 12–22 Uhr</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Moers Stadtmarketing / Stadt Moers</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+4928412455240">+49 2841 2455-240</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.moers.de" target="_blank">moers.de</a></div>
+    </div>
+    <div class="card-footer">🎭 6 verschiedene Puppenspiele · besonderes Kulturprogramm</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="dorenburg grefrath freilichtmuseum weihnachtsmarkt kunst advent greifvogel">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏰</div>
+      <div><div class="card-title">Weihnachtsmarkt Dorenburg – Freilichtmuseum Grefrath</div>
+      <div class="card-ort">📍 47929 Grefrath, Nieder­rheinisches Freilichtmuseum</div></div>
+      <span class="tag besonder">⭐ Kunsthandwerk</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Adventswochenenden 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> LVR-Freilichtmuseum Grefrath</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+49215392010">+49 2153 9201-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.freilichtmuseum-grefrath.de" target="_blank">freilichtmuseum-grefrath.de</a></div>
+    </div>
+    <div class="card-footer">🦅 ~100 Kunsthandwerker · Greifvogel- & Feuershow · Wasserburg (1326) · Lichtermeer</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="bocholt weihnachtsmarkt historisch rathaus münsterland münsterland november dezember">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🏛️</div>
+      <div><div class="card-title">Historischer Weihnachtsmarkt Bocholt</div>
+      <div class="card-ort">📍 46395 Bocholt, Historisches Rathaus</div></div>
+      <span class="tag besonder">⭐ Historisch</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 25. Nov. – 21. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stadt Bocholt / WFG Bocholt</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+492871953-0">+49 2871 953-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.bocholt.de" target="_blank">bocholt.de</a></div>
+    </div>
+    <div class="card-footer">🏛️ Nikolausbesuch · Karussells · Livemusik · historische Rathauskulisse</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="paderborn weihnachtsmarkt dom advent dezember november">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">⛪</div>
+      <div><div class="card-title">Paderborner Weihnachtsmarkt</div>
+      <div class="card-ort">📍 33098 Paderborn, Rathausplatz & Dom</div></div>
+      <span class="tag klassik">Klassiker</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> Nov. – Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Stadtmarketing Paderborn GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+49525191360">+49 5251 9136-0</a></div>
+      <div class="row"><span class="lbl">✉️ E-Mail:</span> <a href="mailto:info@stadtmarketing-paderborn.de">info@stadtmarketing-paderborn.de</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.paderborn.de" target="_blank">paderborn.de</a></div>
+    </div>
+    <div class="card-footer">⛪ Weihnachtsmarkt im Schatten des romanischen Doms</div>
+  </div>
+
+  <div class="card" data-cat="besonder" data-text="siegen weihnachtsmarkt november dezember siegener stadtmarketing">
+    <div class="card-stripe"></div>
+    <div class="card-header">
+      <div class="card-icon">🎄</div>
+      <div><div class="card-title">Siegener Weihnachtsmarkt</div>
+      <div class="card-ort">📍 57072 Siegen, Innenstadt</div></div>
+      <span class="tag klassik">Klassiker</span>
+    </div>
+    <div class="card-body">
+      <div class="row"><span class="lbl">📅 Termin:</span> ca. 21. Nov. – 29. Dez. 2026</div>
+      <div class="row"><span class="lbl">🏛️ Veranstalter:</span> Siegen Marketing GmbH</div>
+      <div class="row"><span class="lbl">📞 Telefon:</span> <a href="tel:+49271230030">+49 271 23003-0</a></div>
+      <div class="row"><span class="lbl">🌐 Web:</span> <a href="https://www.siegen.de" target="_blank">siegen.de</a></div>
+    </div>
+    <div class="card-footer">🎄 Bis Ende Dezember · Weihnachtsmarkt in der Siegener Altstadt</div>
+  </div>
+
+  <div class="no-results" id="no-results">Keine Weihnachtsmärkte gefunden – bitte Suche anpassen.</div>
+</div>
+
+<footer>
+  <strong>Quellen (Stand: Juni 2026):</strong>
+  <a href="https://www.koelnerweihnachtsmarkt.com" target="_blank">koelnerweihnachtsmarkt.com</a> ·
+  <a href="https://aachenweihnachtsmarkt.de" target="_blank">aachenweihnachtsmarkt.de</a> ·
+  <a href="https://www.weihnachtsstadt-do.de" target="_blank">weihnachtsstadt-do.de</a> ·
+  <a href="https://www.so-ist-soest.de" target="_blank">so-ist-soest.de</a> ·
+  <a href="https://www.nrw-tourismus.de" target="_blank">nrw-tourismus.de</a> ·
+  <a href="https://www.alle-weihnachtsmaerkte.de" target="_blank">alle-weihnachtsmaerkte.de</a><br>
+  <span style="margin-top:0.5rem;display:block;">Angaben ohne Gewähr · Vor dem Besuch bitte beim Veranstalter bestätigen · Termine für 2026 oft erst ab Herbst endgültig</span>
+</footer>
+
+<script>
+  let activeFilter = 'all';
+
+  function filter(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter();
+  }
+
+  function applyFilter() {
+    const search = document.getElementById('search').value.toLowerCase();
+    let count = 0;
+    document.querySelectorAll('.card').forEach(card => {
+      const catMatch = activeFilter === 'all' || card.dataset.cat === activeFilter;
+      const text = (card.dataset.text + ' ' + card.innerText).toLowerCase();
+      const searchMatch = !search || text.includes(search);
+      if (catMatch && searchMatch) { card.classList.remove('hidden'); count++; }
+      else card.classList.add('hidden');
+    });
+    document.getElementById('no-results').style.display = count === 0 ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
